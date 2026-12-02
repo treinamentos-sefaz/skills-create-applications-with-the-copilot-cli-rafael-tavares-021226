@@ -18,16 +18,30 @@
  *   node src/calculator.js divide 10 2
  */
 
+function addition(a, b) {
+  return a + b;
+}
+
+function subtraction(a, b) {
+  return a - b;
+}
+
+function multiplication(a, b) {
+  return a * b;
+}
+
+function division(a, b) {
+  if (b === 0) {
+    throw new Error('Divisão por zero não é permitida.');
+  }
+  return a / b;
+}
+
 const operations = {
-  add: (a, b) => a + b,
-  subtract: (a, b) => a - b,
-  multiply: (a, b) => a * b,
-  divide: (a, b) => {
-    if (b === 0) {
-      throw new Error('Divisão por zero não é permitida.');
-    }
-    return a / b;
-  },
+  add: addition,
+  subtract: subtraction,
+  multiply: multiplication,
+  divide: division,
 };
 
 function usage() {
@@ -71,4 +85,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { calculate, parseNumber };
+module.exports = { addition, subtraction, multiplication, division };
